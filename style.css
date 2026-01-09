@@ -1,0 +1,431 @@
+/* 引入自定义书法字体 */
+@font-face {
+    font-family: "KuaiLeTi"; /* 字体名*/
+    src: url("./fonts/文心喜乐体.ttf") format("truetype"); /* 替换字体文件路径和名称 */
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+body {
+    background-color: #e6f7ff; 
+    background-image: url('bg.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; 
+    background-repeat: no-repeat; 
+    padding: 50px 100px;
+    min-height: 100vh;
+}
+
+
+/* 头部毛玻璃样式 */
+.header {
+    text-align: center;
+    padding: 30px;
+  
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 20px; /* 增大圆角更贴合毛玻璃风格 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    color: #fefefe;
+    font-size: 45px;
+    margin-bottom: 10px;
+    font-family: "KuaiLeTi", "Microsoft YaHei", sans-serif; 
+    font-weight: normal; /* 取消粗体，书法字体粗体可能变形 */
+}
+
+.header p {
+    color: #e8e8e8; /* 浅灰白，对应参考图的辅助文字色 */
+    font-size: 16px;
+}
+
+/* 主体容器 */
+.container {
+    display: flex;
+    gap: 40px;
+}
+
+
+/* 发布区毛玻璃样式 */
+.publish-section {
+    flex: 1;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.publish-section h2, .message-section h2 {
+    color: #fefefe; /* 纯白标题 */
+    font-size: 22px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.desc {
+    color: #e8e8e8; /* 浅灰白描述 */
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #fefefe; /* 纯白标签 */
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 14px;
+    resize: none;
+    color: #9d5353; /* 输入框内文字纯白 */
+}
+/* 输入框聚焦时 */
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    color: #9d5353;
+}
+
+.form-group textarea {
+    height: 120px;
+}
+
+.form-group small {
+    color: #e0e0e0; /* 更浅的灰白提示 */
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+.char-count {
+    text-align: right;
+    color: #e0e0e0; /* 字符计数用浅灰白 */
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+#submit-btn {
+    padding: 12px 24px;
+    background-color: rgba(255, 123, 143, 0.8); /* 偏粉色，0.8透明度 */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(255, 123, 143, 0.2); /* 配套粉色阴影 */
+}
+#submit-btn:disabled {
+    background-color: rgba(255, 123, 143, 0.4); /* 粉色禁用态，0.4透明度 */
+}
+
+
+#refresh-btn {
+    padding: 8px 16px;
+    background-color: rgba(255, 123, 143, 0.8); /* 偏粉色，0.8透明度 */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(255, 123, 143, 0.2); /* 配套粉色阴影 */
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(251, 146, 60, 0.7);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(248, 113, 113, 0.2);
+}
+.delete-btn:hover {
+    background-color: rgba(251, 146, 60, 1);
+}
+
+/* 点赞按钮样式 */
+.like-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px; /* 放在卡片左下角，和删除按钮呼应 */
+    background-color: rgba(255, 192, 203, 0.8); /* 樱花粉，和删除按钮区分 */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(255, 192, 203, 0.2);
+}
+.like-btn:hover {
+    background-color: rgba(255, 170, 181, 1); /* 悬浮深一点的粉色 */
+}
+.like-count {
+    font-size: 12px;
+    color: #fefefe;
+}
+
+/* 留言区毛玻璃样式 */
+.message-section {
+    flex: 1.5;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    color: #ffffff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#refresh-btn {
+    padding: 8px 16px;
+    background-color: rgba(255, 123, 143, 0.8); /* 偏粉色，0.8透明度 */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(255, 123, 143, 0.2);
+}
+
+.message-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 留言卡片毛玻璃样式 */
+.message-card {
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 15px; /* 卡片圆角稍小，区分模块 */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    padding-bottom: 30px; /* 给删除按钮留空间 */
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.username {
+    font-weight: 500;
+    color: #fefefe; /* 用户名纯白 */
+}
+
+.mood-tag {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #fff;
+}
+
+.tag-neutral {
+    background-color: #8c8c8c;
+}
+
+.tag-anxious {
+    background-color: #ff4d4f;
+}
+
+.tag-happy {
+    background-color: #52c41a;
+}
+
+.message-content {
+    color: #9d5353; /* 留言内容米白 */
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.message-time {
+    color: #e0e0e0; /* 时间用浅灰白 */
+    font-size: 12px;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+/* 留言卡片样式（新增/修改position属性） */
+/* 留言卡片毛玻璃样式 */
+.message-card {
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 15px; /* 卡片圆角稍小，区分模块 */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    padding-bottom: 30px; /* 给删除按钮留空间 */
+}
+
+/* 删除按钮样式（修改定位为右下角） */
+.delete-btn {
+    position: absolute;
+    top: 10px; /* 距离卡片底部10px */
+    right: 10px; /* 距离卡片右侧10px */
+    background-color: rgba(250, 146, 141, 0.7);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px; /* 适当增大按钮尺寸，更易点击 */
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: rgba(251,146,141,1); /* 鼠标悬浮时加深颜色 */
+}
+
+.delete-btn:hover {
+    background-color: #ff7875;
+}
+
+/* 加载/空状态样式 */
+.loading, .empty {
+    grid-column: span 2;
+    text-align: center;
+    padding: 40px;
+    color: #fefefe; /* 纯白提示文字 */
+    font-size: 14px;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    .container {
+        flex-direction: column;
+    }
+    .message-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 1. 定义下滑进场动画：从上方-100px滑到原位置，透明度从0到1 */
+@keyframes slideDown {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+        box-shadow: none;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+        box-shadow: 0 4px 20px rgba(255, 192, 203, 0.2);
+    }
+}
+
+/* 2. 顶部卡片初始状态：隐藏（配合动画）+ 毛玻璃样式保留 */
+.header-card {
+    /* 原有毛玻璃样式保留，新增动画相关属性 */
+    opacity: 0; /* 初始透明 */
+    animation: slideDown 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* 执行动画：时长0.8秒，缓出效果，保持最终状态 */
+    /* 可选：延迟0.2秒执行，更有层次感 */
+    /* animation-delay: 0.2s; */
+}
+
+/* 1. 遮罩层基础样式：全屏覆盖，层级最高 */
+.cover-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('./img/cover.png') center/cover no-repeat; /* 替换为你的图片路径 */
+  z-index: 9999; /* 确保覆盖网页所有内容 */
+  /* 初始状态：透明、缩放稍小 */
+  opacity: 0;
+  transform: scale(0.95);
+  /* 裁剪初始状态：显示完整图片（inset(0)表示无裁剪） */
+  clip-path: inset(0);
+  /* 动画过渡：clip-path需要单独设置transition，保证撕裂顺滑 */
+  transition: clip-path 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* 2. 浮现动画关键帧：从透明到不透明，缩放恢复 */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 3. 触发浮现动画的类名 */
+.cover-layer.fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* 4. 撕裂效果的类名：从中间横向裁剪为左右两部分 */
+.cover-layer.tear {
+  /* inset(上下 左右)，中间值为50%，表示从垂直中间向上下裁剪0，向左右裁剪100% */
+  clip-path: inset(0 100% 0 100%);
+}

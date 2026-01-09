@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵树洞 - 匿名分享心情</title>
+    <!-- 引入CSS样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="cover-layer" class="cover-layer"></div>
+
+    <!-- 头部区域 -->
+    <header class="header header-card">
+        <h1>🌲 心灵树洞</h1>
+        <p>在这里，你可以匿名分享心情，倾听他人的故事，找到心灵的慰藉</p >
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="container">
+        <!-- 发布留言区域 -->
+        <section class="publish-section">
+            <h2>✍️ 分享你的心情</h2>
+            <p class="desc">你的留言会被随机展示给其他人</p >
+            <form id="publish-form">
+                <div class="form-group">
+                    <label for="nickname">👤 昵称</label>
+                    <input type="text" id="nickname" placeholder="请输入你的昵称" >
+                    <small>昵称不能为空，填入你的专属昵称吧~</small>
+                </div>
+                <div class="form-group">
+                    <label for="content">💬 留言内容 *</label>
+                    <textarea id="content" placeholder="写下你的心情、烦恼或希望..." maxlength="500"></textarea>
+                    <div class="char-count"><span id="charNum">0</span>/500</div>
+                </div>
+               <!-- 新增：提交提示容器 -->
+<div id="submit-tip" style="color: #ff4d4f; font-size: 12px; margin: 8px 0 0 0; display: none;"></div>
+                <button type="button" id="submit-btn">提交留言</button>
+            </form>
+        </section>
+
+        <!-- 留言展示区域 -->
+           <section class="message-section">
+              <div class="section-header">
+                <h2>🌿 树洞里的悄悄话</h2>
+                <button id="refresh-btn">刷新留言</button>
+              </div>
+              <p class="desc">每次刷新会随机显示6条不同的留言，听听别人的故事</p >
+              <div class="message-grid" id="message-grid"></div>
+            </section>
+      </main>
+
+    <!-- 引入JS逻辑 -->
+    <script src="script.js"></script>
+</body>
+</html>
